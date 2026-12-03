@@ -1,0 +1,35 @@
+metrics_to_run:
+  - custom_response_quality
+  - policy_grounding_and_safety
+  - policy_tool_called
+
+custom_metrics:
+  # Scaffolded local LLM-as-judge (1-5 scale) comparing response against ground-truth reference
+  - name: custom_response_quality
+    custom_function_file: response_quality.py
+
+  # Composite [0.0-1.0] policy rubric + citation + tool grounding + safety audit metric
+  - name: policy_grounding_and_safety
+    custom_function_file: policy_grounding_metric.py
+
+  # Deterministic trajectory check verifying authoritative lookup_company_policy tool was called
+  - name: policy_tool_called
+    custom_function: |
+      def evaluate(instance):
+          turns = (instance.get("agent_data") or {}).get("turns") or []
+          calls = [
+              part["function_call"]["name"]
+              for turn in turns
+              for ev in (turn.get("events") or [])
+              for part in ((ev.get("content") or {}).get("parts") or [])
+              if isinstance(part.get("function_call"), dict)
+          ]
+          used_lookup = "lookup_company_policy" in calls
+          return {
+              "score": 1.0 if used_lookup else 0.0,
+              "explanation": (
+                  f"Called lookup_company_policy ({calls})"
+                  if used_lookup
+                  else f"Skipped lookup_company_policy (calls={calls})."
+              ),
+          }

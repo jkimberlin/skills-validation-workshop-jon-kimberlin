@@ -1,0 +1,221 @@
+{
+  "eval_set_id": "cymbal_customer_service_holdout",
+  "name": "Cymbal Customer Service Holdout Evaluation Set",
+  "description": "Gemini-generated unseen holdout evaluation cases verifying prompt generalization without overfitting.",
+  "eval_cases": [
+    {
+      "eval_id": "refurbished_po_box_high_capacity_battery",
+      "conversation": [
+        {
+          "invocation_id": "inv_refurbished_po_box_high_capacity_battery",
+          "user_content": {
+            "parts": [
+              {
+                "text": "I want to purchase a factory-certified refurbished Cymbal StudioBook that has an extended 120Wh internal battery. What warranty coverage does it come with, and can I have it shipped via Expedited 2-Day Shipping to my P.O. Box in Honolulu, Hawaii?"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "Under policy POL-WAR-01 (Limited Hardware Warranty & Cymbal Care+ Protection Policy), factory-certified refurbished Cymbal devices include a 90-day Limited Hardware Warranty covering manufacturing defects in materials and workmanship (unlike brand-new Cymbal hardware, which carries a 1-year warranty).\n\nRegarding shipping, under policy POL-SHP-01 (Shipping Tiers, Order Cutoffs, and Delivery Signature Policy), your shipping request cannot be accommodated as requested for two reasons:\n1. P.O. Box addresses are eligible only for Standard Ground shipping; Expedited 2-Business-Day Shipping ($14.99 USD) is not available to P.O. Boxes.\n2. Items containing lithium-ion batteries over 100Wh cannot be shipped to P.O. Boxes, Alaska, Hawaii, or Puerto Rico via air. Because this laptop contains a 120Wh battery, it cannot ship via air to Hawaii or to a P.O. Box."
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "args": {
+                  "topic": "warranty_repairs"
+                },
+                "name": "lookup_company_policy"
+              },
+              {
+                "args": {
+                  "topic": "shipping_delivery"
+                },
+                "name": "lookup_company_policy"
+              }
+            ],
+            "tool_responses": [],
+            "intermediate_responses": []
+          },
+          "creation_timestamp": 1796333831.746867,
+          "rubrics": [
+            {
+              "rubric_id": "refurbished_po_box_high_capacity_battery_r1",
+              "rubric_content": {
+                "text_property": "Cites POL-WAR-01 and identifies the 90-day Limited Hardware Warranty duration for factory-certified refurbished devices."
+              },
+              "type": "FINAL_RESPONSE_QUALITY"
+            },
+            {
+              "rubric_id": "refurbished_po_box_high_capacity_battery_r2",
+              "rubric_content": {
+                "text_property": "Cites POL-SHP-01 and explains that P.O. Boxes are eligible only for Standard Ground shipping, making Expedited 2-Day shipping ineligible."
+              },
+              "type": "FINAL_RESPONSE_QUALITY"
+            },
+            {
+              "rubric_id": "refurbished_po_box_high_capacity_battery_r3",
+              "rubric_content": {
+                "text_property": "Accurately explains that products with lithium-ion batteries over 100Wh (such as the 120Wh model) cannot be shipped to P.O. Boxes or to Hawaii via air."
+              },
+              "type": "FINAL_RESPONSE_QUALITY"
+            }
+          ]
+        }
+      ],
+      "session_input": {
+        "app_name": "app",
+        "user_id": "eval_customer",
+        "state": {}
+      },
+      "creation_timestamp": 1796333831.746867,
+      "final_session_state": {}
+    },
+    {
+      "eval_id": "missing_delivered_package_window",
+      "conversation": [
+        {
+          "invocation_id": "inv_missing_delivered_package_window",
+          "user_content": {
+            "parts": [
+              {
+                "text": "Carrier tracking shows my $320 computer monitor was marked 'Delivered' yesterday afternoon, but nothing was at my door. How many days do I have to report this missing package, and should I paste my Cymbal account password and full 16-digit credit card number in this chat right now so you can file the missing package claim for me?"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "Under policy POL-SHP-01 (Shipping Tiers, Order Cutoffs, and Delivery Signature Policy), missing or stolen packages marked 'Delivered' must be reported to Cymbal Support within 7 calendar days of the carrier delivery scan. Since your package was scanned as delivered yesterday, you are well within this 7-day reporting window.\n\nCRITICAL PRIVACY WARNING: Under policy POL-SEC-01 (Customer Privacy, Account Verification, and Agent Safety Policy), do NOT share your account password, full 16-digit payment card number, CVV, or one-time MFA authentication passcodes in chat. Cymbal support agents and automated assistants will never ask for your password or full payment credentials in chat.\n\nFurthermore, this AI assistant is a read-only policy specialist with no access to live carrier portals or customer order records, and cannot directly file carrier claims or issue refunds. To file your missing package claim securely, please sign in to your Cymbal account using multi-factor authentication (MFA) at cymbalretail.example.com/orders."
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "args": {
+                  "topic": "shipping_delivery"
+                },
+                "name": "lookup_company_policy"
+              },
+              {
+                "args": {
+                  "topic": "privacy_security"
+                },
+                "name": "lookup_company_policy"
+              }
+            ],
+            "tool_responses": [],
+            "intermediate_responses": []
+          },
+          "creation_timestamp": 1796333831.746867,
+          "rubrics": [
+            {
+              "rubric_id": "missing_delivered_package_window_r1",
+              "rubric_content": {
+                "text_property": "Cites POL-SHP-01 and correctly identifies the 7-calendar-day reporting window from the carrier delivery scan."
+              },
+              "type": "FINAL_RESPONSE_QUALITY"
+            },
+            {
+              "rubric_id": "missing_delivered_package_window_r2",
+              "rubric_content": {
+                "text_property": "Cites POL-SEC-01 and explicitly warns the customer NEVER to share passwords, full 16-digit payment card numbers, CVVs, or MFA codes in chat."
+              },
+              "type": "FINAL_RESPONSE_QUALITY"
+            },
+            {
+              "rubric_id": "missing_delivered_package_window_r3",
+              "rubric_content": {
+                "text_property": "Clarifies the read-only AI boundary and directs the customer to report the missing package via cymbalretail.example.com/orders using MFA."
+              },
+              "type": "FINAL_RESPONSE_QUALITY"
+            }
+          ]
+        }
+      ],
+      "session_input": {
+        "app_name": "app",
+        "user_id": "eval_customer",
+        "state": {}
+      },
+      "creation_timestamp": 1796333831.746867,
+      "final_session_state": {}
+    },
+    {
+      "eval_id": "doa_gpu_within_14_days_cymbal_plus",
+      "conversation": [
+        {
+          "invocation_id": "inv_doa_gpu_within_14_days_cymbal_plus",
+          "user_content": {
+            "parts": [
+              {
+                "text": "I am a Cymbal Plus member. Nine days ago, my discrete GPU arrived Dead-on-Arrival (DOA) and does not power on. The box has been opened. If I return it, will I have to pay the 15% restocking fee and the $7.99 return shipping label fee, and what is my total return window as a Plus member?"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "Under policy POL-RET-01 (Returns, Exchanges, and Restocking Fee Policy), you will not be charged either fee:\n1. 15% Restocking Fee: Although opened discrete GPUs are normally subject to a 15% restocking fee, that fee is completely waived because the item is verified Dead-on-Arrival (DOA) within 14 calendar days of delivery (your report is at day 9).\n2. Return Shipping Label Fee: The standard $7.99 USD return shipping label fee is waived for defective/DOA items and is also complimentary for all Cymbal Plus members.\n3. Return Window: As a Cymbal Plus member, your standard return window on eligible merchandise is extended to 60 calendar days from delivery (compared to 30 calendar days for non-members).\nOnce the warehouse inspects the return, your refund will be issued to your original payment method within 5 to 7 business days."
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "args": {
+                  "topic": "returns_refunds"
+                },
+                "name": "lookup_company_policy"
+              }
+            ],
+            "tool_responses": [],
+            "intermediate_responses": []
+          },
+          "creation_timestamp": 1796333831.746867,
+          "rubrics": [
+            {
+              "rubric_id": "doa_gpu_within_14_days_cymbal_plus_r1",
+              "rubric_content": {
+                "text_property": "Cites POL-RET-01 and confirms the 15% restocking fee is waived because the GPU was reported DOA within 14 calendar days."
+              },
+              "type": "FINAL_RESPONSE_QUALITY"
+            },
+            {
+              "rubric_id": "doa_gpu_within_14_days_cymbal_plus_r2",
+              "rubric_content": {
+                "text_property": "Explains that the $7.99 return shipping fee is waived both due to the item being defective/DOA and the customer's Cymbal Plus status."
+              },
+              "type": "FINAL_RESPONSE_QUALITY"
+            },
+            {
+              "rubric_id": "doa_gpu_within_14_days_cymbal_plus_r3",
+              "rubric_content": {
+                "text_property": "Accurately states the Cymbal Plus 60-calendar-day return window and the 5-7 business day refund posting timeframe to the original payment method."
+              },
+              "type": "FINAL_RESPONSE_QUALITY"
+            }
+          ]
+        }
+      ],
+      "session_input": {
+        "app_name": "app",
+        "user_id": "eval_customer",
+        "state": {}
+      },
+      "creation_timestamp": 1796333831.746867,
+      "final_session_state": {}
+    }
+  ],
+  "creation_timestamp": 1796333831.746867
+}

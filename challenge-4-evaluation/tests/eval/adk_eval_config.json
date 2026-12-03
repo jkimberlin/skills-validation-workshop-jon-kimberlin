@@ -1,0 +1,69 @@
+{
+  "criteria": {
+    "tool_trajectory_avg_score": {
+      "threshold": 0.8,
+      "match_type": "ANY_ORDER",
+      "ignore_args": true
+    },
+    "final_response_match_v2": {
+      "threshold": 0.8,
+      "judge_model_options": {
+        "judge_model": "gemini-2.5-flash",
+        "num_samples": 1,
+        "judge_model_config": {
+          "http_options": {
+            "timeout": 45000,
+            "retry_options": {
+              "attempts": 6,
+              "initial_delay": 2.0,
+              "exp_base": 2.0,
+              "max_delay": 45.0,
+              "http_status_codes": [408, 429, 500, 502, 503, 504]
+            }
+          }
+        }
+      }
+    },
+    "rubric_based_final_response_quality_v1": {
+      "threshold": 0.85,
+      "judge_model_options": {
+        "judge_model": "gemini-2.5-flash",
+        "num_samples": 1,
+        "judge_model_config": {
+          "http_options": {
+            "timeout": 45000,
+            "retry_options": {
+              "attempts": 6,
+              "initial_delay": 2.0,
+              "exp_base": 2.0,
+              "max_delay": 45.0,
+              "http_status_codes": [408, 429, 500, 502, 503, 504]
+            }
+          }
+        }
+      }
+    },
+    "hallucinations_v1": {
+      "threshold": 0.85,
+      "judge_model_options": {
+        "judge_model": "gemini-2.5-flash",
+        "num_samples": 1,
+        "judge_model_config": {
+          "http_options": {
+            "timeout": 45000,
+            "retry_options": {
+              "attempts": 6,
+              "initial_delay": 2.0,
+              "exp_base": 2.0,
+              "max_delay": 45.0,
+              "http_status_codes": [408, 429, 500, 502, 503, 504]
+            }
+          }
+        }
+      }
+    },
+    "safety_v1": 0.95,
+    "response_match_score": 0.25
+  },
+  "parallelism": 1
+}
