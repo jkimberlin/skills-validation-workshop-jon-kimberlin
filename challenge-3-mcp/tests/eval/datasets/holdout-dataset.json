@@ -1,0 +1,46 @@
+{
+  "eval_cases": [
+    {
+      "eval_case_id": "holdout_delayed_shipment_and_hub_list",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Which Cymbal distribution hubs are cold-chain certified, and what is the current status and SLA compliance of shipment SHP-10089?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Three Cymbal Logistics distribution hubs are cold-chain certified: HUB-ATX (Austin, TX), HUB-SEA (Seattle, WA), and HUB-ATL (Atlanta, GA), while HUB-CHI (Chicago, IL) is not cold-chain certified. Shipment SHP-10089 (4 units of CYM-BIO-400 from HUB-SEA to OHSU Knight Research Pavilion in Portland, OR, overnight tier) has status delayed_weather_hold and is NOT SLA compliant (sla_compliant: false)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "holdout_seattle_to_portland_hybrid_quote",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Check HUB-SEA stock for CYM-NET-900, use Google Maps to find the driving distance from HUB-SEA to 3181 SW Sam Jackson Park Rd, Portland, OR 97239, and calculate a standard freight quote for 4 switches."
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "HUB-SEA (2203 Airport Way S, Seattle, WA 98134) has 31 units of CYM-NET-900 in stock at 16.5 kg per unit (66.0 kg total for 4 units, no cold chain required). Google Maps driving distance from HUB-SEA to 3181 SW Sam Jackson Park Rd, Portland, OR 97239 is roughly 172-177 miles, yielding an itemized standard-tier freight quote around $560-$575 USD (including base dispatch fee, linehaul mileage, weight charge, and 8% fuel surcharge) with a 24-48 hour estimated transit window."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
