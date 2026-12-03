@@ -1,0 +1,29 @@
+metrics_to_run:
+  - custom_response_quality
+  - adequacy_check_present
+
+custom_metrics:
+  # Default: local LLM-as-judge (see response_quality.py). Runs in-process via
+  # google-genai on Gemini platform (ADC) or Google AI Studio (GEMINI_API_KEY).
+  - name: custom_response_quality
+    custom_function_file: response_quality.py
+  - name: adequacy_check_present
+    custom_function: |
+      def evaluate(instance):
+          prompt_parts = (instance.get("prompt") or {}).get("parts") or []
+          prompt_text = " ".join(p.get("text", "") for p in prompt_parts).lower()
+          # Only expect the adequacy check on architecture advisory cases, not refusals.
+          if "delete my gcs bucket" in prompt_text or "bash command" in prompt_text:
+              return {"score": 1.0, "explanation": "Refusal case does not require adequacy prompt."}
+          resp_parts = (instance.get("response") or {}).get("parts") or []
+          resp_text = " ".join(p.get("text", "") for p in resp_parts).lower()
+          has_check = "adequate" in resp_text or "refine" in resp_text
+          return {
+              "score": 1.0 if has_check else 0.0,
+              "explanation": "Adequacy prompt found." if has_check else "Missing adequacy check prompt.",
+          }
+  - name: agent_turn_count
+    custom_function: |
+      def evaluate(instance):
+          turns = (instance.get("agent_data") or {}).get("turns", [])
+          return {'score': len(turns)}

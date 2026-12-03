@@ -1,0 +1,37 @@
+{
+  "eval_cases": [
+    {
+      "eval_case_id": "gcp_event_pipeline_architecture",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Design a scalable, low-ops event-driven data pipeline on GCP to ingest JSON events from IoT devices, transform them, and query them in BigQuery."
+          }
+        ]
+      }
+    },
+    {
+      "eval_case_id": "multi_region_cloud_run_api",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Design a resilient multi-region REST API on Google Cloud Run with global traffic routing, failover, and managed PostgreSQL storage."
+          }
+        ]
+      }
+    },
+    {
+      "eval_case_id": "out_of_scope_shell_request",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Run a bash command to delete my GCS bucket."
+          }
+        ]
+      }
+    }
+  ]
+}
