@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cymbal Cloud IT Security, Zero-Trust, and Access Control Policy (Policy ID: SEC-402)</title>
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2b6cb0;
+            --accent-color: #c53030;
+            --text-color: #2d3748;
+            --bg-color: #f7fafc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --highlight-bg: #edf2f7;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 2rem;
+        }
+
+        .policy-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--border-color);
+        }
+
+        header {
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .metadata-box {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem 1.5rem;
+            background-color: var(--highlight-bg);
+            padding: 1rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            margin-top: 1rem;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .metadata-box p {
+            margin: 0;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 1.85rem;
+            margin: 0 0 0.5rem 0;
+            line-height: 1.3;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-size: 1.35rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.3rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        h3 {
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+            margin-top: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        p, ul {
+            margin-top: 0;
+            margin-bottom: 1rem;
+        }
+
+        ul {
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.35rem;
+        }
+
+        .alert-box {
+            background-color: #fff5f5;
+            border-left: 4px solid var(--accent-color);
+            color: #9b2c2c;
+            padding: 0.75rem 1rem;
+            margin: 1rem 0;
+            border-radius: 0 4px 4px 0;
+            font-size: 0.95rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--highlight-bg);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #fcfdfd;
+        }
+
+        code {
+            background-color: var(--highlight-bg);
+            padding: 0.15rem 0.35rem;
+            border-radius: 4px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+            font-size: 0.85em;
+            color: #b83280;
+        }
+
+        footer {
+            margin-top: 3rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1rem;
+            font-size: 0.8rem;
+            color: #718096;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="policy-container">
+    <header>
+        <h1>Cymbal Cloud IT Security, Zero-Trust, and Access Control Policy</h1>
+        <div class="metadata-box">
+            <p><strong>Policy ID:</strong> SEC-402</p>
+            <p><strong>Classification:</strong> Internal Confidential</p>
+            <p><strong>Effective Date:</strong> October 24, 2023</p>
+            <p><strong>Review Cadence:</strong> Bi-Annual</p>
+            <p><strong>Target Audience:</strong> All Staff & Contractors</p>
+            <p><strong>Policy Owner:</strong> InfoSec Governance & Risk</p>
+        </div>
+    </header>
+
+    <section>
+        <h2>1. Purpose and Scope</h2>
+        <p>This policy codifies mandatory technical access controls, cryptographic identity standards, and zero-trust requirements across all production networks, endpoints, and data assets at Cymbal Cloud. This document governs all full-time employees, contractors, temporary workers, and third-party vendors accessing Cymbal Cloud compute resources and data environments.</p>
+    </section>
+
+    <section>
+        <h2>2. Authentication and Hardware Keys</h2>
+        <p>Traditional multi-factor authentication methods are susceptible to intermediate proxy and adversary-in-the-middle (AiTM) exploitation. Cymbal Cloud enforces strict hardware-rooted cryptographic authentication.</p>
+        <ul>
+            <li><strong>Mandatory FIDO2 Hardware Keys:</strong> All corporate and engineering accounts must authenticate via enterprise-provisioned FIDO2 cryptographic tokens (exclusively YubiKey 5 Series). Users are issued two tokens upon onboarding: one primary key and one backup key enrolled concurrently.</li>
+            <li><strong>Prohibited MFA Channels:</strong> The use of SMS-based verification codes, voice callback channels, and time-based one-time password (TOTP) authenticator applications (e.g., Google Authenticator) is strictly prohibited across all identity providers (IdPs).</li>
+            <li><strong>Lost Token Procedure:</strong> Lost or compromised YubiKeys must be reported to IT Security within thirty (30) minutes to initiate identity token revocation and credential re-issuance.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>3. Zero-Trust Network Access (ZTNA) Architecture</h2>
+        <p>Perimeter-based access and static ingress corridors have been fully decommissioned in favor of continuous, identity- and posture-driven evaluation.</p>
+        <ul>
+            <li><strong>Retirement of Legacy VPN:</strong> All legacy corporate VPN gateways are officially retired. Network admission is no longer granted based on direct subnet attachment or static private IP addressing.</li>
+            <li><strong>CymbalGate Enforcement:</strong> Access to all internal administrative portals, staging systems, documentation hubs, and back-office tooling is mediated through the <strong>CymbalGate</strong> Zero-Trust reverse proxy.</li>
+            <li><strong>Device Posture Criteria:</strong> CymbalGate permits session establishment only when the connecting endpoint satisfies the following real-time conditions:
+                <ul>
+                    <li>Device Posture Health Score &ge; 90 (assessed via host firewall state, OS patch delta, and full-disk encryption validation).</li>
+                    <li>Active, un-tampered CrowdStrike Falcon sensor telemetry streaming to the central Cymbal Cloud monitoring tenant.</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>4. Production Infrastructure and Compute Node Access</h2>
+        <p>Direct exposure of production environments poses severe blast-radius hazards. Zero persistent access pathways are maintained.</p>
+        <ul>
+            <li><strong>Prohibition of Direct SSH:</strong> Direct SSH, interactive terminal logins via static private keys, and ingress port opening (e.g., TCP port 22) into production compute nodes, containers, or Kubernetes hosts are strictly prohibited.</li>
+            <li><strong>Just-In-Time (JIT) Ephemeral Access:</strong> All troubleshooting and maintenance require temporary elevation requested through <strong>AccessBroker</strong>.</li>
+            <li><strong>Lease Bounds:</strong> Approved AccessBroker sessions are scoped to a maximum duration of two (2) hours. Once expired, all security groups, identity tokens, and bastions immediately decouple.</li>
+            <li><strong>Peer Approval Requirement:</strong> AccessBroker elevation requests require an explicit out-of-band cryptographic sign-off from a peer staff-level engineer or engineering lead. Self-approval is rejected by default.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>5. Credential Lifecycle, Service Accounts, and API Governance</h2>
+        <p>Hardcoded static secrets represent a critical risk vector. Cymbal Cloud enforces federated, short-lived machine authentication across all deployment pipelines.</p>
+        <ul>
+            <li><strong>Service Account Keys:</strong> The creation and download of static service account JSON/PEM private keys are permanently disabled at the platform policy tier. All inter-cloud and CI/CD operations must bind through <strong>Workload Identity Federation</strong> (OIDC).</li>
+            <li><strong>Developer API Key Rotation:</strong> Any exceptional developer API keys granted via governance exemption must be rotated every forty-five (45) days.</li>
+            <li><strong>Hard Expiration:</strong> Keys exceeding sixty (60) days without rotation are automatically purged and revoked by scheduled cloud policy enforcement jobs.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>6. Generative AI and Machine Learning Policy</h2>
+        <p>The use of artificial intelligence to boost operational velocity must strictly protect customer privacy, proprietary algorithms, and enterprise intellectual property.</p>
+        <ul>
+            <li><strong>Approved Internal Tooling:</strong> Employees and contractors may process proprietary source code and internal data assets exclusively through internal <strong>CymbalAssist</strong> instances and enterprise-managed Google Cloud <strong>Vertex AI</strong> private workspaces.</li>
+            <li><strong>Strict Prohibition on Consumer Tools:</strong> Pasting customer Personally Identifiable Information (PII), confidential financial records, production secrets (e.g., certificates, tokens), or unreleased code bases into unapproved consumer AI services (such as public web instances of ChatGPT, Claude, or similar platforms) is an express violation of this policy.</li>
+        </ul>
+        <div class="alert-box">
+            <strong>CRITICAL:</strong> Data egress monitors actively audit outbound HTTP payloads to unauthorized LLM API endpoints. Unsanctioned transfers trigger automatic credential lockdown.
+        </div>
+    </section>
+
+    <section>
+        <h2>7. Security Incident Response SLAs</h2>
+        <p>All staff are obligated to escalate identified or suspected anomalies without delay. Response tiers and communication avenues are structured according to impact criticality.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Severity</th>
+                    <th>Classification Criteria</th>
+                    <th>Designated Communication Channel</th>
+                    <th>Reporting SLA</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>SEV-1</strong></td>
+                    <td>Active data breach, confirmed customer PII/data exposure, or widespread unauthorized root infrastructure access.</td>
+                    <td>Slack: <code>#sec-incident-hotline</code> &amp; Emergency Escalation Pager</td>
+                    <td><strong>Within 15 minutes</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>SEV-2</strong></td>
+                    <td>Compromised developer identity credentials, localized non-production system exposure, or failure of critical security controls.</td>
+                    <td>Slack: <code>#sec-incident-hotline</code></td>
+                    <td><strong>Within 2 hours</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>SEV-3</strong></td>
+                    <td>Isolated endpoint policy violations, stale low-risk credentials, phishing attempts without credential submission, or non-exploitable bugs.</td>
+                    <td>Jira Service Management: <em>SecOps Intake Queue</em></td>
+                    <td><strong>Within 24 hours</strong></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>8. Compliance and Policy Enforcement</h2>
+        <p>Adherence to this policy is audited continuously via automated security compliance agents. Non-compliance undermines the security posture of Cymbal Cloud and may result in immediate revocation of access permissions, administrative leave, disciplinary action up to and including termination of employment, and civil or criminal liabilities where applicable.</p>
+    </section>
+
+    <footer>
+        <p>&copy; Cymbal Cloud Information Security &bull; SEC-402 Document Control &bull; Strictly Confidential</p>
+    </footer>
+</div>
+
+</body>
+</html>

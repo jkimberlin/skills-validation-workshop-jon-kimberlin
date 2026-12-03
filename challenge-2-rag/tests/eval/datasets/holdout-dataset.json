@@ -1,0 +1,46 @@
+{
+  "eval_cases": [
+    {
+      "eval_case_id": "holdout_private_product_sla_and_expense",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "What is the monthly uptime SLA and P1 support response time for Cymbal Cloud's Scale Tier, and what is the Tier-1 metro daily meal per-diem cap under Policy FIN-210?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Cymbal Cloud's Scale Tier ($2,400/month base) includes a 99.95% monthly uptime SLA and 24/7 P1 support response within 30 minutes (with a 10% service credit if missed). Under Travel and Expense Policy FIN-210, the daily meal per-diem cap for Tier-1 metro cities is $85/day."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "holdout_insufficient_corpus_fallback",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Does CymbalPulse ingest OpenTelemetry traces, and which foundation oversees the OpenTelemetry open-source project?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Yes, CymbalPulse ingests metrics, logs, and OpenTelemetry traces (with 30 days hot retention by default). Externally, the OpenTelemetry open-source project is a Cloud Native Computing Foundation (CNCF) / Linux Foundation project."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

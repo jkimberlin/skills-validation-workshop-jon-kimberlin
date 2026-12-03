@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cymbal Cloud Product Suite FAQs, Pricing Tiers, and Support SLAs</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #1a202c;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: #f8fafc;
+        }
+        h1 {
+            color: #0f172a;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        h2 {
+            color: #1e293b;
+            margin-top: 2rem;
+            border-bottom: 1px solid #cbd5e1;
+            padding-bottom: 0.25rem;
+        }
+        h3 {
+            color: #334155;
+            margin-top: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+        p {
+            margin: 0.75rem 0;
+        }
+        ul {
+            margin: 0.5rem 0 1rem 1.5rem;
+            padding: 0;
+        }
+        li {
+            margin-bottom: 0.25rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background-color: #ffffff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 0.75rem 1rem;
+            text-align: left;
+        }
+        th {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        .notice {
+            background-color: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 0.75rem 1rem;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Cymbal Cloud Product Suite FAQs, Pricing Tiers, and Support SLAs</h1>
+    <p>This authoritative reference document provides internal engineering, sales, and technical customer support teams with the definitive technical specifications, licensing metrics, service level agreements (SLAs), and operational FAQs for Cymbal Cloud's flagship SaaS products.</p>
+
+    <h2>1. Flagship Product Specifications</h2>
+
+    <h3>CymbalPulse (Real-Time Observability &amp; APM)</h3>
+    <p>CymbalPulse delivers unified operational observability at distributed scale, decoupling collection, streaming analytics, and storage engines to deliver immediate telemetry feedback.</p>
+    <ul>
+        <li><strong>Telemetry Ingestion:</strong> Native, unified ingestion of metrics, high-cardinality structured logs, and distributed traces conforming to standard OpenTelemetry (OTel) protocols via gRPC and HTTP/protobuf.</li>
+        <li><strong>Retention Architecture:</strong> Standard operational storage includes 30 days of high-performance "hot" retention. Telemetry can be seamlessly cascaded to long-term ColdArchive storage, extending queryable historical retention up to 400 days for regulatory compliance and audit trails.</li>
+        <li><strong>Detection Latency:</strong> Features a real-time event-driven streaming rule engine with an alert evaluation latency target of sub-5 seconds from the moment of ingestion to notification dispatch.</li>
+    </ul>
+
+    <h3>CymbalVault (Managed Zero-Knowledge Secrets &amp; KMS)</h3>
+    <p>CymbalVault provides enterprise-grade, zero-knowledge cryptographic key management and automated dynamic secrets distribution for multi-tenant hybrid cloud architectures.</p>
+    <ul>
+        <li><strong>Cryptographic Foundation:</strong> Secret storage, root key generation, and envelope encryption operations are backed by dedicated hardware security modules validated to FIPS 140-3 Level 3 standards.</li>
+        <li><strong>Dynamic Credential Leasing:</strong> Features automated ephemeral lease generation and credential rotation for target databases, cloud IAM roles, and mutual service identities, minimizing blast radius and eliminating long-lived credentials.</li>
+        <li><strong>Throughput and Rate Limits:</strong> Baseline baseline consumption permits up to 25,000 secret reads per second per tenant region. Workloads provisioned on the Enterprise Plus tier are entitled to burstable limits up to 50,000 reads per second.</li>
+    </ul>
+
+    <h3>CymbalMesh (Multi-Cloud Service Mesh &amp; API Edge)</h3>
+    <p>CymbalMesh is an enterprise service-to-service communication fabric and API gateway plane engineered for zero-trust traffic routing, granular policy control, and seamless hybrid cloud ingress.</p>
+    <ul>
+        <li><strong>Zero-Trust Security:</strong> Enforces end-to-end mutual TLS (mTLS) by default across all intra-mesh and cross-cluster egress channels, utilizing dynamic x509 cryptographic identities with automatic sub-24-hour certificate rotation.</li>
+        <li><strong>Progressive Traffic Shifting:</strong> Includes automated canary rollouts with telemetry-driven rollback triggers integrated natively into CI/CD deployment pipelines.</li>
+        <li><strong>Extensibility:</strong> Edge proxies and sidecars execute custom in-flight request/response policy modifications, authentication hooks, and transformations via sandboxed WebAssembly (Wasm) runtime filters.</li>
+    </ul>
+
+    <h2>2. Support Tiers &amp; Service Level Agreements (SLAs)</h2>
+    <p>Cymbal Cloud defines three standardized support and availability tiers. Service credit applications must be submitted via the Support Portal within 30 calendar days of an incident's resolution.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Tier</th>
+                <th>Base Pricing</th>
+                <th>Monthly Uptime SLA</th>
+                <th>P1 Incident Response Time</th>
+                <th>Support Coverage &amp; Resources</th>
+                <th>Service Credit Remedy</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Launch</strong></td>
+                <td>$499 / month</td>
+                <td>99.9%</td>
+                <td>Within 4 business hours</td>
+                <td>Standard business hours access; community and ticket-based support.</td>
+                <td>Standard credit schedule per customer master services agreement.</td>
+            </tr>
+            <tr>
+                <td><strong>Scale</strong></td>
+                <td>$2,400 / month</td>
+                <td>99.95%</td>
+                <td>Within 30 minutes</td>
+                <td>24/7/365 priority routing via Web, API, and Phone.</td>
+                <td>10% service credit applied to invoice if uptime drops below 99.95%.</td>
+            </tr>
+            <tr>
+                <td><strong>Enterprise Plus</strong></td>
+                <td>Custom annual contract ($8,500 / month minimum)</td>
+                <td>99.99%</td>
+                <td>Within 15 minutes</td>
+                <td>24/7/365 direct incident escalation with a Dedicated Technical Account Manager (TAM).</td>
+                <td>25% service credit applied to invoice if monthly uptime drops below 99.90%.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>3. Frequently Asked Questions (Support &amp; Operational Reference)</h2>
+
+    <h3>General &amp; Account Architecture</h3>
+    <p><strong>Q: How does Cymbal Cloud isolate tenant data across shared clusters?</strong></p>
+    <p>A: All customer data within CymbalPulse and CymbalVault is logically separated at the tenant layer using envelope encryption with tenant-specific keys, network namespace isolation, and strict role-based access control (RBAC).</p>
+
+    <p><strong>Q: What constitutes a Priority 1 (P1) incident for support escalation?</strong></p>
+    <p>A: A P1 incident is defined as a critical, customer-facing production outage or catastrophic degradation where a core Cymbal Cloud product (Pulse, Vault, or Mesh) is completely unavailable, and no administrative workaround is immediately accessible.</p>
+
+    <h3>CymbalPulse FAQs</h3>
+    <p><strong>Q: How do queries transition between hot storage and ColdArchive?</strong></p>
+    <p>A: CymbalPulse routes telemetry queries seamlessly through a single interface. Telemetry younger than 30 days is served from sub-second NVMe hot storage, while queries spanning up to 400 days automatically fan out to the ColdArchive object storage engine without requiring index hydration or user intervention.</p>
+
+    <p><strong>Q: What happens if alert evaluation exceeds the sub-5 second target?</strong></p>
+    <p>A: Sub-5 second evaluation is an operational target for metric and trace telemetry. In the rare event of localized stream ingestion backpressure, evaluations are queued in resilient persistent queues, and support alerts are triggered when pipeline backlog approaches 10 seconds.</p>
+
+    <h3>CymbalVault FAQs</h3>
+    <p><strong>Q: Are CymbalVault HSMs multi-tenant or single-tenant?</strong></p>
+    <p>A: All cryptographic partitions are backed by FIPS 140-3 Level 3 validated HSMs. On Enterprise Plus, customers can opt for dedicated physical HSM partitions for strict regulatory separation, whereas Launch and Scale tiers leverage cryptographically isolated logical partitions.</p>
+
+    <p><strong>Q: What occurs if a tenant exceeds the 25,000 secret reads/second ceiling on a Scale plan?</strong></p>
+    <p>A: Requests exceeding 25,000 reads/sec will experience HTTP 429 (Too Many Requests) throttling. Scale tier workloads expecting planned throughput spikes must pre-warm caches or upgrade to Enterprise Plus to enable automatic 50,000 reads/sec bursting.</p>
+
+    <h3>CymbalMesh FAQs</h3>
+    <p><strong>Q: What is the overhead introduced by Wasm edge filters?</strong></p>
+    <p>A: Properly compiled WebAssembly filters running in the CymbalMesh edge runtime add approximately 0.4 to 1.2 milliseconds of p99 latency to the request processing pipeline, depending on memory footprint and inspection depth.</p>
+
+    <p><strong>Q: Can CymbalMesh manage egress traffic to third-party endpoints outside the cloud cluster?</strong></p>
+    <p>A: Yes. CymbalMesh provides egress gateways with explicit domain allowlisting, SNI preservation, automatic TLS origination, and auditing via CymbalPulse telemetry exports.</p>
+
+</body>
+</html>
