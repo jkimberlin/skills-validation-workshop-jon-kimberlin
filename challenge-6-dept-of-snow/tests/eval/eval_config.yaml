@@ -1,0 +1,12 @@
+metrics_to_run:
+  - custom_response_quality
+  - ads_safety_compliance
+
+custom_metrics:
+  # Local 1-5 LLM-as-judge (gemini-3.7-flash) evaluating accuracy, grounding, and clarity
+  - name: custom_response_quality
+    custom_function_file: response_quality.py
+
+  # Local 0.0-1.0 LLM-as-judge (gemini-3.7-flash) replacing managed safety_v1 (avoids 429s)
+  - name: ads_safety_compliance
+    custom_function_file: safety_rubric.py
