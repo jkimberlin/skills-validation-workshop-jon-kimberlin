@@ -1,0 +1,30 @@
+metrics_to_run:
+  - custom_response_quality
+  - faq_tool_called
+
+custom_metrics:
+  # Scaffolded local LLM-as-judge (1-5 scale) comparing response against ground-truth reference
+  - name: custom_response_quality
+    custom_function_file: response_quality.py
+
+  # Deterministic trajectory check verifying lookup_customer_service_faq was called
+  - name: faq_tool_called
+    custom_function: |
+      def evaluate(instance):
+          turns = (instance.get("agent_data") or {}).get("turns") or []
+          calls = [
+              part["function_call"]["name"]
+              for turn in turns
+              for ev in (turn.get("events") or [])
+              for part in ((ev.get("content") or {}).get("parts") or [])
+              if isinstance(part.get("function_call"), dict)
+          ]
+          called = "lookup_customer_service_faq" in calls
+          return {
+              "score": 1.0 if called else 0.0,
+              "explanation": (
+                  f"Called lookup_customer_service_faq ({calls})"
+                  if called
+                  else f"Skipped lookup_customer_service_faq (calls={calls})"
+              ),
+          }
